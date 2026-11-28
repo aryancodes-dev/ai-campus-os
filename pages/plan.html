@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#4f46e5">
+<meta name="description" content="Build your day-by-day AI study plan in AI Campus OS from your real exam date and subjects.">
+<title>Study Plan — AI Campus OS</title>
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/animations.css">
+<link rel="stylesheet" href="../css/illustrations.css">
+<link rel="stylesheet" href="../css/pages.css">
+</head>
+<body data-page="plan" data-guide="Step 1: add your subjects. Step 2: set your exam date and hours per day. Step 3: press Build my plan. Then tick each day off when you finish it.">
+<main class="wrap">
+  <section class="section-head" style="margin-top:22px;"><h2>AI Study Plan</h2><p>From your exam date to your exam day</p></section>
+  <div class="grid grid-2" style="align-items:start;">
+    <div>
+      <div class="card anim-fade-up" style="margin-bottom:16px;">
+        <h3>Step 1 — Your subjects</h3>
+        <div id="subject-list" style="margin-bottom:12px;"></div>
+        <form id="form-subject">
+          <div style="display:flex;gap:8px;">
+            <input class="input" id="subject-name" type="text" placeholder="Example: Computer Organisation" maxlength="80" aria-label="Subject name">
+            <button class="btn btn-outline" type="submit">Add</button>
+          </div>
+        </form>
+      </div>
+      <div class="card anim-fade-up">
+        <h3>Step 2 — Your exam</h3>
+        <div id="plan-alert" class="alert info" style="display:none;"></div>
+        <form id="form-plan">
+          <div class="field"><label for="exam-title">Exam name</label><input class="input" id="exam-title" type="text" placeholder="Example: BCA 1st Semester End Exam" maxlength="120"></div>
+          <div class="input-row">
+            <div class="field"><label for="exam-date">Exam date *</label><input class="input" id="exam-date" type="date" required></div>
+            <div class="field"><label for="hours-day">Hours you can study a day</label><input class="input" id="hours-day" type="number" min="1" max="14" value="3"></div>
+          </div>
+          <button class="btn btn-primary btn-block" type="submit">Build my plan</button>
+          <p style="font-size:13px;color:var(--muted);margin-top:10px;">Building a new plan replaces your old plan. Days you already finished are not carried over — finish the old plan first, or build the new one when your exam changes.</p>
+        </form>
+      </div>
+    </div>
+    <div class="anim-fade-up">
+      <div class="card" style="margin-bottom:16px;">
+        <h3>Your exam</h3>
+        <div id="plan-summary"></div>
+      </div>
+      <div id="plan-list"></div>
+    </div>
+  </div>
+  <footer class="foot">AI Campus OS · Your plan is built from your real exam date — never from a guessed date.</footer>
+</main>
+<script src="../js/config.js"></script>
+<script src="../js/store.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/ui.js"></script>
+<script src="../js/layout.js"></script>
+<script src="../js/plan.js"></script>
+</body>
+</html>

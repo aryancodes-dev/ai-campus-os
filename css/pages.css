@@ -1,0 +1,86 @@
+/* AI Campus OS — pages.css
+   Page-specific styling: welcome, auth, dashboard, modules, settings. */
+
+.welcome-features .card { text-align: left; }
+.feat-ico {
+  width: 44px; height: 44px; border-radius: 13px; margin-bottom: 12px;
+  background: var(--primary-soft); color: var(--primary-deep);
+  display: grid; place-items: center;
+}
+.feat-ico.teal { background: var(--teal-soft); color: var(--teal); }
+.feat-ico.amber { background: var(--amber-soft); color: var(--amber); }
+.feat-ico.violet { background: #f3e8ff; color: var(--violet); }
+
+.auth-card { max-width: 520px; margin: 26px auto 0; }
+.auth-card .logo-row { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+.auth-card .logo-row .brand-mark { width: 46px; height: 46px; border-radius: 13px; }
+
+.dash-hero {
+  background: linear-gradient(135deg, #312e81, var(--primary) 55%, var(--violet));
+  color: #fff; border-radius: 24px; padding: 26px 26px 22px; margin: 22px 0 18px;
+  box-shadow: var(--shadow-lg);
+}
+.dash-hero h1 { font-size: clamp(22px, 4vw, 30px); }
+.dash-hero p { color: #e0e7ff; margin-bottom: 0; }
+.dash-hero .pill { white-space: normal; }
+
+.exam-strip {
+  display: flex; gap: 14px; align-items: center; flex-wrap: wrap;
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 16px 20px; box-shadow: var(--shadow);
+}
+.exam-strip .big { font-size: 34px; font-weight: 750; color: var(--primary-deep); line-height: 1; }
+.exam-strip .big small { font-size: 13px; color: var(--muted); font-weight: 600; display: block; margin-top: 4px; }
+
+.module-grid .card { cursor: pointer; }
+.module-grid .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.module-grid a { color: inherit; }
+.module-grid a:hover { text-decoration: none; }
+
+.flash-card {
+  background: linear-gradient(135deg, #312e81, var(--primary) 60%, var(--violet));
+  color: #fff; border-radius: 22px; padding: 34px 26px; min-height: 190px;
+  display: flex; flex-direction: column; justify-content: center; text-align: center;
+  box-shadow: var(--shadow-lg); cursor: pointer; user-select: none;
+}
+.flash-card .q-label { font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; color: #c7d2fe; }
+.flash-card .q-text { font-size: clamp(19px, 4.5vw, 25px); font-weight: 650; margin-top: 10px; line-height: 1.35; }
+.flash-card .a-text { font-size: 16.5px; color: #e0e7ff; margin-top: 10px; line-height: 1.5; }
+
+.tutor-answer {
+  background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--primary);
+  border-radius: var(--radius-sm); padding: 16px 18px; margin-top: 14px; white-space: pre-wrap;
+}
+.tutor-answer .src { font-size: 12.5px; color: var(--muted); margin-top: 10px; }
+
+.dev-only {
+  border: 2px dashed #d0a9e8; background: #fdfaff;
+}
+.dev-only h2 { color: #6b21a8; }
+.dev-only .warn-strip {
+  background: var(--amber-soft); border: 1px solid #fedf89; border-radius: 10px;
+  padding: 11px 13px; font-size: 13.5px; color: #7a4a06; margin-bottom: 14px;
+}
+
+.upload-drop {
+  border: 2px dashed #c7d2fe; background: #f8faff; border-radius: var(--radius);
+  padding: 26px 18px; text-align: center; cursor: pointer;
+  transition: border-color .18s ease, background .18s ease;
+}
+.upload-drop:hover, .upload-drop.drag { border-color: var(--primary); background: var(--primary-soft); }
+
+.chapter-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: #fff; border: 1px solid var(--line); border-radius: 999px;
+  padding: 6px 12px; font-size: 13.5px; font-weight: 600; margin: 0 6px 8px 0;
+}
+
+table.data { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+table.data th { text-align: left; color: var(--muted); font-size: 12.5px; text-transform: uppercase; letter-spacing: .04em; padding: 9px 8px; border-bottom: 2px solid var(--line); }
+table.data td { padding: 10px 8px; border-bottom: 1px solid var(--line); }
+table.data tr:last-child td { border-bottom: 0; }
+.table-scroll { overflow-x: auto; }
+
+@media (max-width: 760px) {
+  .flash-card { min-height: 160px; padding: 26px 18px; }
+}

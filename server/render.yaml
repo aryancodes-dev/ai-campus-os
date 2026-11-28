@@ -1,0 +1,18 @@
+# render.yaml — one-click free deploy on Render.
+# 1. Push this server/ folder to GitHub.
+# 2. In Render: New → Web Service → pick the repo → Render reads this file.
+# 3. Add the environment variables below in the Render dashboard.
+#    JWT_SECRET: Render can generate one (see below).
+#    SMTP_* : only needed for real Gmail OTP (see .env.example).
+services:
+  - type: web
+    name: ai-campus-os-backend
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: NODE_ENV
+        value: production

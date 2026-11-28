@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" role="img" aria-label="No notes yet — an open book and a pencil">
+  <rect width="240" height="160" rx="20" fill="#ecfdf5"/>
+  <circle cx="120" cy="80" r="56" fill="#ffffff" opacity="0.65"/>
+  <g><path d="M56 62 Q88 48 120 62 Q152 48 184 62 L184 116 Q152 102 120 116 Q88 102 56 116 Z" fill="#ffffff" stroke="#a7f3d0" stroke-width="2"/><path d="M120 62 L120 116" stroke="#a7f3d0" stroke-width="2"/><path d="M68 72 Q92 64 110 72 M68 84 Q92 76 110 84 M130 72 Q148 64 172 72 M130 84 Q148 76 172 84" stroke="#5eead4" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
+  <g transform="rotate(38 196 44)"><rect x="190" y="18" width="12" height="52" rx="3" fill="#f59e0b"/><path d="M190 70 L196 82 L202 70 Z" fill="#fbbf24"/><rect x="190" y="18" width="12" height="8" rx="3" fill="#0d9488"/></g>
+  <rect x="52" y="56" width="10" height="26" rx="4" fill="#0d9488"/>
+  <g fill="#f59e0b"><circle cx="36" cy="34" r="4"/><circle cx="208" cy="120" r="3.5"/></g>
+</svg>

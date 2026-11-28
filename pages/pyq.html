@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#4f46e5">
+<meta name="description" content="Add your real previous year papers in AI Campus OS. Topic counts are made only from the papers you add.">
+<title>Previous Year Questions — AI Campus OS</title>
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/animations.css">
+<link rel="stylesheet" href="../css/illustrations.css">
+<link rel="stylesheet" href="../css/pages.css">
+</head>
+<body data-page="pyq" data-guide="Add a real previous year paper you have. Write each topic on its own line with its marks. Counts are made only from the papers you add — nothing is guessed.">
+<main class="wrap">
+  <section class="section-head" style="margin-top:22px;"><h2>Previous Year Questions</h2><p>Only from papers you really have</p></section>
+  <div class="grid grid-2" style="align-items:start;">
+    <div class="card anim-fade-up">
+      <h3>Add a real paper</h3>
+      <div id="pyq-alert" class="alert info" style="display:none;"></div>
+      <form id="form-paper">
+        <div class="input-row">
+          <div class="field"><label for="paper-subject">Subject *</label><input class="input" id="paper-subject" type="text" placeholder="Example: Computer Organisation" maxlength="100" required></div>
+          <div class="field"><label for="paper-year">Year *</label><input class="input" id="paper-year" type="number" min="2000" max="2100" placeholder="2024" required></div>
+        </div>
+        <div class="field"><label for="paper-exam">Exam name</label><input class="input" id="paper-exam" type="text" placeholder="Example: MAKAUT BCA 1st Sem" maxlength="120"></div>
+        <div class="field"><label for="paper-topics">Topics and marks *</label><textarea class="input" id="paper-topics" placeholder="One topic per line, like this:&#10;Number System: 15&#10;Boolean Laws: 10&#10;K-Map: 15"></textarea><div class="hint">Write the topic, then a colon, then the marks it carried in that paper.</div></div>
+        <button class="btn btn-primary btn-block" type="submit">Add paper</button>
+      </form>
+    </div>
+    <div class="anim-fade-up">
+      <div class="card" style="margin-bottom:16px;">
+        <h3>Topic-wise counts — from your papers only</h3>
+        <div id="topic-counts"></div>
+      </div>
+      <h3 style="margin-top:4px;">Your papers</h3>
+      <div class="list" id="paper-list"></div>
+    </div>
+  </div>
+  <footer class="foot">AI Campus OS · No paper added means no counts. We never invent a paper.</footer>
+</main>
+<script src="../js/config.js"></script>
+<script src="../js/store.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/ui.js"></script>
+<script src="../js/layout.js"></script>
+<script src="../js/pyq.js"></script>
+</body>
+</html>

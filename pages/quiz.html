@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#4f46e5">
+<meta name="description" content="Make flashcards from your notes and take a quiz in AI Campus OS. See your score and retry only what you missed.">
+<title>Flashcards &amp; Quiz — AI Campus OS</title>
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/animations.css">
+<link rel="stylesheet" href="../css/illustrations.css">
+<link rel="stylesheet" href="../css/pages.css">
+</head>
+<body data-page="quiz" data-guide="Step 1: make flashcards — question on the front, answer on the back. Step 2: press Start quiz, tap the card to see the answer, then mark Got it or Missed it.">
+<main class="wrap">
+  <section class="section-head" style="margin-top:22px;"><h2>Flashcards &amp; Quiz</h2><p id="card-count">0 card(s) saved</p></section>
+  <div id="quiz-play" style="display:none;margin-bottom:18px;"></div>
+  <div class="grid grid-2" style="align-items:start;">
+    <div class="card anim-fade-up">
+      <h3>Make a flashcard</h3>
+      <form id="form-card">
+        <div class="field"><label for="card-front">Question (front) *</label><input class="input" id="card-front" type="text" placeholder="Example: What is 1's complement?" maxlength="300" required></div>
+        <div class="field"><label for="card-back">Answer (back) *</label><textarea class="input" id="card-back" placeholder="Write the answer in your own simple words." required></textarea></div>
+        <button class="btn btn-primary btn-block" type="submit">Add flashcard</button>
+      </form>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;">
+        <button class="btn btn-outline" type="button" id="cards-from-notes">Make cards from my chapter names</button>
+        <button class="btn btn-primary" type="button" id="quiz-start">Start quiz</button>
+      </div>
+    </div>
+    <div class="anim-fade-up">
+      <div class="card" style="margin-bottom:16px;">
+        <h3>Your quiz scores</h3>
+        <div id="quiz-results"></div>
+      </div>
+      <h3 style="margin-top:4px;">Your flashcards</h3>
+      <div class="list" id="card-list"></div>
+    </div>
+  </div>
+  <footer class="foot">AI Campus OS · Your score is real — it is counted from your own answers.</footer>
+</main>
+<script src="../js/config.js"></script>
+<script src="../js/store.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/ui.js"></script>
+<script src="../js/layout.js"></script>
+<script src="../js/quiz.js"></script>
+</body>
+</html>

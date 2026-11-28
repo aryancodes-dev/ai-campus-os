@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#4f46e5">
+<meta name="description" content="Ask the AI Tutor in AI Campus OS. It answers only from your own notes and says honestly when it does not know.">
+<title>AI Tutor — AI Campus OS</title>
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/animations.css">
+<link rel="stylesheet" href="../css/illustrations.css">
+<link rel="stylesheet" href="../css/pages.css">
+</head>
+<body data-page="tutor" data-guide="Ask a question in simple words. The Tutor searches only your own notes and shows you the matching part — with the note it came from.">
+<main class="wrap">
+  <section class="section-head" style="margin-top:22px;"><h2>AI Tutor</h2><p>Answers only from your notes</p></section>
+  <div class="card anim-fade-up">
+    <img class="tutor-art" src="../assets/illustrations/empty-tutor.svg" alt="" loading="lazy" decoding="async">
+    <p style="color:var(--muted);"><span id="tutor-note-count">Checking your notes…</span></p>
+    <form id="form-tutor">
+      <div class="field"><label for="tutor-q">Your question</label><input class="input" id="tutor-q" type="text" placeholder="Example: What is 2's complement?" maxlength="300" autocomplete="off"></div>
+      <button class="btn btn-primary" type="submit">Ask the Tutor</button>
+    </form>
+    <p style="margin-top:14px;">Try one:</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn btn-soft btn-sm" type="button" data-ask="What is 2's complement?">What is 2's complement?</button>
+      <button class="btn btn-soft btn-sm" type="button" data-ask="Explain Boolean laws">Explain Boolean laws</button>
+      <button class="btn btn-soft btn-sm" type="button" data-ask="What is Von Neumann Architecture?">What is Von Neumann Architecture?</button>
+    </div>
+    <div id="tutor-answer-box" style="display:none;margin-top:8px;"></div>
+  </div>
+  <div class="alert info anim-fade-up" style="margin-top:16px;">
+    <b>How the Tutor works:</b> it is built into this app. It reads the words in your question and finds the matching part in your notes. If nothing matches, it says <b>"I don't know — this is not in your notes yet"</b> instead of guessing. It never uses the internet to invent an answer.
+  </div>
+  <footer class="foot">AI Campus OS · The Tutor knows only what you taught it — your notes.</footer>
+</main>
+<script src="../js/config.js"></script>
+<script src="../js/store.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/ui.js"></script>
+<script src="../js/layout.js"></script>
+<script src="../js/tutor.js"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#4f46e5">
+<meta name="description" content="AI Campus OS settings — your profile, your data, and Developer Only backend settings at the very bottom.">
+<title>Settings — AI Campus OS</title>
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/animations.css">
+<link rel="stylesheet" href="../css/illustrations.css">
+<link rel="stylesheet" href="../css/pages.css">
+</head>
+<body data-page="settings" data-guide="Your profile and your data are at the top. Developer Only — the backend settings — is at the very bottom of this page, as it should be.">
+<main class="wrap">
+  <section class="section-head" style="margin-top:22px;"><h2>Settings</h2><p>Your profile, your data, your app</p></section>
+
+  <div class="card anim-fade-up" style="margin-bottom:16px;">
+    <h3>Your account</h3>
+    <div id="profile-box"></div>
+  </div>
+
+  <div class="card anim-fade-up" style="margin-bottom:16px;">
+    <h3>Your profile</h3>
+    <form id="form-profile">
+      <div class="input-row">
+        <div class="field"><label for="profile-name">Your name</label><input class="input" id="profile-name" type="text" placeholder="Aryan Kumar Shah" maxlength="100"></div>
+        <div class="field"><label for="profile-college">College</label><input class="input" id="profile-college" type="text" placeholder="Example: PITM, Kolkata" maxlength="120"></div>
+      </div>
+      <div class="input-row">
+        <div class="field"><label for="profile-course">Course</label><input class="input" id="profile-course" type="text" placeholder="Example: BCA" maxlength="80"></div>
+        <div class="field"><label for="profile-semester">Semester</label><input class="input" id="profile-semester" type="text" placeholder="Example: 1st Semester" maxlength="40"></div>
+      </div>
+      <button class="btn btn-primary" type="submit">Save profile</button>
+    </form>
+  </div>
+
+  <div class="card anim-fade-up" style="margin-bottom:16px;">
+    <h3>Your data</h3>
+    <p style="color:var(--muted);">Your notices, notes, papers, cards, assignments and plan are saved on this device. You can download a copy, or delete everything.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <button class="btn btn-outline" type="button" id="btn-export">Download my data (JSON)</button>
+      <button class="btn btn-danger-soft" type="button" id="btn-clear">Delete all my data</button>
+    </div>
+  </div>
+
+  <div class="card anim-fade-up" style="margin-bottom:16px;">
+    <h3>About this app</h3>
+    <div class="kv"><span>App</span><span>AI Campus OS — India</span></div>
+    <div class="kv"><span>Version</span><span>1.0.0</span></div>
+    <div class="kv"><span>Made by</span><span>Aryan Kumar Shah</span></div>
+    <div class="kv"><span>Works as</span><span>Website + PWA (installable)</span></div>
+    <div class="kv"><span>Your data</span><span>On this device, unless sync is connected</span></div>
+  </div>
+
+  <div class="card dev-only anim-fade-up">
+    <h2>Developer Only</h2>
+    <div class="warn-strip"><b>Only for the app owner.</b> Normal users never need to open this. Do not share these settings with anyone.</div>
+
+    <form id="form-api">
+      <div class="field"><label for="api-base">Own Backend API Base URL</label><input class="input" id="api-base" type="url" inputmode="url" placeholder="https://own-backend-lw05.onrender.com"><div class="hint">Default: https://own-backend-lw05.onrender.com — Aryan's live backend. Change it only if the backend moves to a new address.</div></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn btn-primary" type="submit">Save &amp; test connection</button>
+        <button class="btn btn-outline" type="button" id="btn-test-api">Test connection only</button>
+      </div>
+    </form>
+    <div id="api-alert" class="alert info" style="display:none;"></div>
+    <div id="sync-status" class="alert info" style="margin-top:12px;">Checking sync…</div>
+
+    <h3 style="margin-top:20px;">Honest status — read this</h3>
+    <div class="kv"><span>Server health (/api/health)</span><span>Works — tested live</span></div>
+    <div class="kv"><span>Password sign-up / sign-in</span><span>Works — real server</span></div>
+    <div class="kv"><span>OTP code creation &amp; check</span><span>Works — real server, 6 digits, 10 minutes</span></div>
+    <div class="kv"><span>OTP by Gmail</span><span id="status-otp-email">Checking…</span></div>
+    <div class="kv"><span>Data sync to backend</span><span id="status-sync">Checking…</span></div>
+    <p style="color:var(--muted);font-size:13.5px;margin-top:12px;">To finish Gmail OTP, connect an email sender (Gmail SMTP with an app password) to the backend — see <b>server/README.md → Gmail OTP setup</b>. To finish data sync, deploy the new dedicated backend in the <b>server/</b> folder and paste its URL above. Until then, everything in this app works on this device, and nothing is faked.</p>
+  </div>
+
+  <footer class="foot">AI Campus OS · Developer Only is at the bottom — exactly where it belongs.</footer>
+</main>
+<script src="../js/config.js"></script>
+<script src="../js/store.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/ui.js"></script>
+<script src="../js/layout.js"></script>
+<script src="../js/settings.js"></script>
+</body>
+</html>

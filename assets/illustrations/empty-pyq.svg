@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" role="img" aria-label="No papers added yet — a stack of papers and a rising chart">
+  <rect width="240" height="160" rx="20" fill="#f3e8ff"/>
+  <circle cx="118" cy="80" r="56" fill="#ffffff" opacity="0.65"/>
+  <g><rect x="66" y="52" width="76" height="88" rx="8" fill="#ffffff" stroke="#ddd6fe" stroke-width="2" transform="rotate(-5 104 96)"/><rect x="76" y="46" width="76" height="88" rx="8" fill="#ffffff" stroke="#ddd6fe" stroke-width="2" transform="rotate(2 114 90)"/><rect x="86" y="40" width="76" height="88" rx="8" fill="#ffffff" stroke="#e9d5ff" stroke-width="2"/><rect x="98" y="52" width="52" height="6" rx="3" fill="#a78bfa"/><rect x="98" y="64" width="40" height="6" rx="3" fill="#c4b5fd"/><rect x="98" y="76" width="46" height="6" rx="3" fill="#ddd6fe"/></g>
+  <g><rect x="168" y="96" width="12" height="28" rx="3" fill="#7c3aed"/><rect x="186" y="82" width="12" height="42" rx="3" fill="#4f46e5"/><rect x="204" y="66" width="12" height="58" rx="3" fill="#0d9488"/></g>
+  <g fill="#f59e0b"><circle cx="34" cy="34" r="4"/><circle cx="210" cy="28" r="3.5"/></g>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" role="img" aria-label="No notices yet — a bell and a notice paper">
+  <rect width="240" height="160" rx="20" fill="#eef2ff"/>
+  <circle cx="120" cy="80" r="56" fill="#ffffff" opacity="0.65"/>
+  <g fill="#4f46e5"><path d="M120 34 a26 26 0 0 1 26 26 v8 l6 12 H88 l6-12 v-8 a26 26 0 0 1 26-26z"/><circle cx="120" cy="96" r="6"/></g>
+  <g fill="none" stroke="#7c3aed" stroke-width="3" stroke-linecap="round"><path d="M76 52 a44 44 0 0 1 0 22"/><path d="M164 52 a44 44 0 0 0 0 22"/></g>
+  <g><rect x="168" y="96" width="52" height="40" rx="8" fill="#ffffff" stroke="#e0e7ff"/><rect x="176" y="106" width="36" height="5" rx="2.5" fill="#a5b4fc"/><rect x="176" y="116" width="24" height="5" rx="2.5" fill="#c7d2fe"/></g>
+  <g fill="#f59e0b"><circle cx="34" cy="36" r="4"/><circle cx="206" cy="30" r="3.5"/></g>
+</svg>

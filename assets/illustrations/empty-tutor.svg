@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" role="img" aria-label="Ask the tutor — a chat bubble with a spark">
+  <rect width="240" height="160" rx="20" fill="#eef2ff"/>
+  <circle cx="120" cy="80" r="56" fill="#ffffff" opacity="0.65"/>
+  <g><path d="M64 48 h112 a14 14 0 0 1 14 14 v34 a14 14 0 0 1-14 14 H104 l-22 18 v-18 H64 a14 14 0 0 1-14-14 V62 a14 14 0 0 1 14-14z" fill="#ffffff" stroke="#e0e7ff" stroke-width="2"/><rect x="68" y="66" width="84" height="7" rx="3.5" fill="#a5b4fc"/><rect x="68" y="80" width="60" height="7" rx="3.5" fill="#c7d2fe"/></g>
+  <g fill="#f59e0b"><path d="M188 44 l5 12 12 5 -12 5 -5 12 -5-12 -12-5 12-5z"/><circle cx="52" cy="36" r="4"/></g>
+  <circle cx="176" cy="104" r="14" fill="#7c3aed"/><path d="M169 104 l5 5 9-10" stroke="#ffffff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

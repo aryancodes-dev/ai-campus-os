@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#4f46e5">
+<meta name="description" content="Sign up or sign in to AI Campus OS with your Gmail — password or 6-digit OTP checked by our own server.">
+<title>Sign in — AI Campus OS</title>
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/animations.css">
+<link rel="stylesheet" href="../css/illustrations.css">
+<link rel="stylesheet" href="../css/pages.css">
+</head>
+<body data-page="auth" data-guide="Choose one way to sign in below. Password is fastest. OTP sends a 6-digit code that our own server checks — a wrong code will not work.">
+<main class="wrap">
+  <div class="card auth-card anim-fade-up">
+    <div class="logo-row">
+      <span class="brand-mark"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/><path d="M22 9v5"/></svg></span>
+      <div><h1 style="font-size:21px;margin:0;">Welcome to AI Campus OS</h1><small>One account for your whole college life.</small></div>
+    </div>
+
+    <div id="already-logged-in" class="alert ok" style="display:none;"></div>
+
+    <div class="tabs" role="tablist">
+      <button type="button" id="tab-signup" aria-selected="true">Create account</button>
+      <button type="button" id="tab-signin" aria-selected="false">Sign in</button>
+    </div>
+
+    <div id="auth-alert" class="alert info" style="display:none;"></div>
+
+    <form id="form-signup">
+      <div class="field"><label for="su-name">Your full name</label><input class="input" id="su-name" type="text" autocomplete="name" placeholder="Aryan Kumar Shah" maxlength="100"></div>
+      <div class="field"><label for="su-email">Gmail address</label><input class="input" id="su-email" type="email" autocomplete="email" placeholder="name@gmail.com" required></div>
+      <div class="field"><label for="su-password">Choose a password</label><input class="input" id="su-password" type="password" autocomplete="new-password" placeholder="At least 6 characters" minlength="6" required><div class="hint">Your password is hashed on the server. We never see it in plain text.</div></div>
+      <button class="btn btn-primary btn-block" type="submit" id="su-submit">Create my account</button>
+    </form>
+
+    <form id="form-signin" style="display:none;">
+      <div class="field"><label for="si-email">Gmail address</label><input class="input" id="si-email" type="email" autocomplete="email" placeholder="name@gmail.com" required></div>
+      <div class="field"><label for="si-password">Password</label><input class="input" id="si-password" type="password" autocomplete="current-password" placeholder="Your password" required></div>
+      <button class="btn btn-primary btn-block" type="submit" id="si-submit">Sign in</button>
+    </form>
+
+    <div style="display:flex;align-items:center;gap:12px;margin:22px 0 14px;color:var(--faint);font-size:13px;"><span style="flex:1;border-top:1px solid var(--line);"></span>or sign in with OTP<span style="flex:1;border-top:1px solid var(--line);"></span></div>
+
+    <div id="otp-step-1">
+      <form id="form-otp-request">
+        <div class="field"><label for="otp-email">Gmail address</label><input class="input" id="otp-email" type="email" autocomplete="email" placeholder="name@gmail.com" required><div class="hint">We will ask our own server to create a 6-digit code for this Gmail.</div></div>
+        <button class="btn btn-outline btn-block" type="submit" id="otp-send">Send OTP to my Gmail</button>
+      </form>
+      <div id="otp-alert" class="alert info" style="display:none;"></div>
+    </div>
+
+    <div id="otp-step-2" style="display:none;">
+      <p style="text-align:center;">OTP sent for <b id="otp-sent-to"></b></p>
+      <form id="form-otp-verify">
+        <div class="otp-row" role="group" aria-label="6-digit OTP">
+          <input id="otp-1" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Digit 1">
+          <input id="otp-2" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2">
+          <input id="otp-3" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3">
+          <input id="otp-4" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4">
+          <input id="otp-5" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 5">
+          <input id="otp-6" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 6">
+        </div>
+        <p id="otp-timer" style="text-align:center;font-size:13.5px;color:var(--muted);"></p>
+        <button class="btn btn-primary btn-block" type="submit" id="otp-verify">Verify OTP and sign in</button>
+      </form>
+      <div id="otp-alert-2" class="alert warn" style="display:none;"></div>
+      <p style="text-align:center;margin-top:14px;"><button class="btn btn-soft btn-sm" type="button" id="otp-again">Use a different Gmail</button></p>
+    </div>
+
+    <div id="otp-email-note" class="alert info" style="margin-top:20px;">
+      <b>Honest note about OTP email:</b> our server creates a real 6-digit code and checks it — a wrong code is rejected. But the server does <b>not send Gmail yet</b>, so the code does not arrive in your inbox today. Until an email sender is connected, the code is printed in the backend server log (Render → Logs). Password sign-in works fully right now.
+    </div>
+
+    <p style="text-align:center;margin-top:16px;">Just looking around? <a class="tap-link" href="dashboard.html">Continue as guest</a> — no account needed, your data stays on this device.</p>
+  </div>
+  <footer class="foot">AI Campus OS · Your account is checked by our own server — never by this page alone.</footer>
+</main>
+<script src="../js/config.js"></script>
+<script src="../js/store.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/ui.js"></script>
+<script src="../js/layout.js"></script>
+<script src="../js/auth.js"></script>
+</body>
+</html>

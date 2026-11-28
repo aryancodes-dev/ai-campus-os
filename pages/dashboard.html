@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#4f46e5">
+<meta name="description" content="Your AI Campus OS dashboard — today's study plan, exam countdown, assignments, notices and progress.">
+<title>Dashboard — AI Campus OS</title>
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/animations.css">
+<link rel="stylesheet" href="../css/illustrations.css">
+<link rel="stylesheet" href="../css/pages.css">
+</head>
+<body data-page="dashboard" data-guide="This is your home. Your exam countdown is at the top, then your progress and latest notices below it. Tap any card to open that part.">
+<main class="wrap">
+  <section class="dash-hero anim-fade-up">
+    <h1 id="dash-greeting">Hello, welcome back.</h1>
+    <p>Here is your college day at a glance. Everything below comes from the data you added — nothing here is made up.</p>
+    <p style="margin-top:14px;"><span class="pill" id="sync-note" style="background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.35);color:#fff;">Checking sync…</span></p>
+  </section>
+
+  <section class="exam-strip anim-fade-up" id="exam-strip" style="margin-bottom:18px;">
+    <div style="flex:1;min-width:220px;"><b>Checking your exam date…</b></div>
+  </section>
+
+  <section class="section">
+    <div class="grid grid-4 stagger">
+      <div class="card stat" style="--d:.02s"><div class="num" id="stat-notices">0</div><div class="lbl">Notices saved</div><div class="sub">Added by you</div></div>
+      <div class="card stat" style="--d:.06s"><div class="num" id="stat-notes">0</div><div class="lbl">Notes saved</div><div class="sub">Your own PDFs &amp; notes</div></div>
+      <div class="card stat" style="--d:.10s"><div class="num" id="stat-pending">0</div><div class="lbl">Assignments pending</div><div class="sub">Not done yet</div></div>
+      <div class="card stat" style="--d:.14s"><div class="num" id="stat-quiz">—</div><div class="lbl">Quiz average</div><div class="sub">From your quiz scores</div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="grid grid-2">
+      <div class="card anim-fade-up">
+        <div class="section-head"><h2>Your overall progress</h2></div>
+        <div class="progress-label"><span>Plan + quiz + assignments</span><span id="progress-label">0% complete</span></div>
+        <div class="progress"><span id="progress-bar" style="width:0%"></span></div>
+        <p style="color:var(--muted);font-size:14px;margin-top:14px;">Progress grows only when you finish plan days, take quizzes and complete assignments. Empty at the start is normal — it is your real progress.</p>
+        <a class="btn btn-primary btn-sm" href="plan.html">Open my study plan</a>
+      </div>
+      <div class="card anim-fade-up">
+        <div class="section-head"><h2>Latest notices</h2><p>Newest first</p></div>
+        <div id="latest-notices"></div>
+        <p style="margin-top:12px;"><a class="tap-link" href="notices.html">See all notices →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="card anim-fade-up">
+      <div class="section-head"><h2>Today's study plan</h2><p>Tick a day off when you finish it</p></div>
+      <div id="today-plan"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>Open a part</h2><p>Everything is in its place — pick what you need now.</p></div>
+    <div class="grid grid-3 module-grid stagger">
+      <a href="notices.html"><div class="card card-hover" style="--d:.02s"><div class="feat-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg></div><h3>Notices</h3><p style="color:var(--muted);font-size:14.5px;">Add and search college notices.</p></div></a>
+      <a href="notes.html"><div class="card card-hover" style="--d:.06s"><div class="feat-ico teal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div><h3>Notes</h3><p style="color:var(--muted);font-size:14.5px;">Your PDFs and written notes.</p></div></a>
+      <a href="plan.html"><div class="card card-hover" style="--d:.10s"><div class="feat-ico amber"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><h3>Study Plan</h3><p style="color:var(--muted);font-size:14.5px;">Day-by-day plan to your exam.</p></div></a>
+      <a href="pyq.html"><div class="card card-hover" style="--d:.14s"><div class="feat-ico violet"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></div><h3>PYQ</h3><p style="color:var(--muted);font-size:14.5px;">Previous year papers you add.</p></div></a>
+      <a href="tutor.html"><div class="card card-hover" style="--d:.18s"><div class="feat-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-2.9-.4-4.1-1L3 20l1-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg></div><h3>AI Tutor</h3><p style="color:var(--muted);font-size:14.5px;">Ask from your own notes.</p></div></a>
+      <a href="quiz.html"><div class="card card-hover" style="--d:.22s"><div class="feat-ico teal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M9 9h6M9 13h6M9 17h4"/></svg></div><h3>Flashcards &amp; Quiz</h3><p style="color:var(--muted);font-size:14.5px;">Test yourself, retry missed.</p></div></a>
+      <a href="assignments.html"><div class="card card-hover" style="--d:.26s"><div class="feat-ico amber"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div><h3>Assignments</h3><p style="color:var(--muted);font-size:14.5px;">Due dates, done or pending.</p></div></a>
+      <a href="attendance.html"><div class="card card-hover" style="--d:.30s"><div class="feat-ico violet"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h3>Attendance</h3><p style="color:var(--muted);font-size:14.5px;">Your real percentage.</p></div></a>
+      <a href="settings.html"><div class="card card-hover" style="--d:.34s"><div class="feat-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.24.6.86 1 1.55 1H21a2 2 0 1 1 0 4h-.09c-.69 0-1.31.4-1.51 1z"/></svg></div><h3>Settings</h3><p style="color:var(--muted);font-size:14.5px;">Profile, data, backend.</p></div></a>
+    </div>
+  </section>
+  <footer class="foot">AI Campus OS · Everything here comes from your own data.</footer>
+</main>
+<script src="../js/config.js"></script>
+<script src="../js/store.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/ui.js"></script>
+<script src="../js/layout.js"></script>
+<script src="../js/dashboard.js"></script>
+</body>
+</html>

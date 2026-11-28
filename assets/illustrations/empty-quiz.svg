@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" role="img" aria-label="No flashcards yet — fanned quiz cards">
+  <rect width="240" height="160" rx="20" fill="#ecfdf5"/>
+  <circle cx="120" cy="82" r="56" fill="#ffffff" opacity="0.65"/>
+  <g><rect x="66" y="52" width="72" height="92" rx="10" fill="#ffffff" stroke="#a7f3d0" stroke-width="2" transform="rotate(-10 102 98)"/><rect x="86" y="44" width="72" height="92" rx="10" fill="#ffffff" stroke="#99f6e4" stroke-width="2" transform="rotate(6 122 90)"/><rect x="104" y="40" width="72" height="92" rx="10" fill="#ffffff" stroke="#5eead4" stroke-width="2"/><text x="140" y="98" font-family="Segoe UI, Arial, sans-serif" font-size="44" font-weight="700" fill="#0d9488" text-anchor="middle">?</text><path d="M118 118 l5 5 9-10" stroke="#0d9488" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g fill="#f59e0b"><circle cx="36" cy="34" r="4"/><circle cx="206" cy="30" r="3.5"/><path d="M196 116 l4 9 9 4 -9 4 -4 9 -4-9 -9-4 9-4z"/></g>
+</svg>
